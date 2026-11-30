@@ -20,6 +20,8 @@ dsh plugin --profile web add "git+https://github.com/xiaohan2004/dsh-image-forma
 
 本机 Git 使用的 GitHub 凭据需要有此私有仓库的读取权限。通过 GitHub 地址安装时，DSH 会一并安装 `sharp`。
 
+如果还装有带作用域的旧版，请先在插件管理器卸载旧版，再安装此版本。
+
 如果改用本地源码，在解压或克隆后的插件目录运行 `npm ci`，再通过 **Plugins > Add plugin** 选择该目录。
 
 已在 DSH `0.2.2-rc.5` 的 Web profile 验证安装、加载和图片转码。如果你的连接 ID 不是 `octops`，按下文修改 `provider`。
