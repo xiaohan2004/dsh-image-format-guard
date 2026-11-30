@@ -7,14 +7,16 @@
 在 DSH 的 **Plugins > Add plugin** 中粘贴以下 GitHub 地址。
 
 ```text
-git+https://github.com/xiaohan2004/dsh-image-format-guard.git#v2.0.0
+git+https://github.com/xiaohan2004/dsh-image-format-guard.git
 ```
 
 也可以用 CLI 安装到 Web profile。
 
 ```sh
-dsh plugin --profile web add "git+https://github.com/xiaohan2004/dsh-image-format-guard.git#v2.0.0"
+dsh plugin --profile web add "git+https://github.com/xiaohan2004/dsh-image-format-guard.git"
 ```
+
+这个地址会在安装时读取仓库默认分支的当前提交。要安装某次发布，可以用对应 [Release](https://github.com/xiaohan2004/dsh-image-format-guard/releases) 里的带标签地址。
 
 本机 Git 使用的 GitHub 凭据需要有此私有仓库的读取权限。通过 GitHub 地址安装时，DSH 会一并安装 `sharp`。
 
