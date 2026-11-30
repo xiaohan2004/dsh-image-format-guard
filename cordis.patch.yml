@@ -1,0 +1,6 @@
+- insert:
+    - id: image-format-guard
+      name: '@local/dsh-image-format-guard'
+      config:
+        provider: octops
+        model: '*'

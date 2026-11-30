@@ -1,0 +1,19 @@
+{
+  "name": "@local/dsh-image-format-guard",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Prepare supported images for selected streaming model routes.",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "dependencies": {
+    "sharp": "0.35.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
