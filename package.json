@@ -8,6 +8,14 @@
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json"
   },
+  "files": [
+    "README.md",
+    "index.js",
+    "images.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs"
+  ],
   "dependencies": {
     "sharp": "0.35.5"
   },

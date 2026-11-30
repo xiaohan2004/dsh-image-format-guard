@@ -1,1 +1,7 @@
-{"meta":{"title":"Image format guard","description":"Convert images for a selected streaming model and omit unreadable attachments."}}
+{
+  "meta": {
+    "title": "Image format guard",
+    "description": "Convert images for selected streaming model routes and replace unreadable images with a text notice.",
+    "detail": "docs/DETAIL.md"
+  }
+}

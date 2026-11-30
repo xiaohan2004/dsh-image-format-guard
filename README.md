@@ -1,6 +1,16 @@
 # DSH 图片格式防护插件
 
-这个插件让模型在流式对话中收到它能处理的图片格式。**当前对 `octops` 连接下的所有模型生效**。Desktop 和 Web 共用这份配置。
+这个插件让模型在流式对话中收到它能处理的图片格式。默认配置匹配 `octops` 连接下的所有模型，处理经 DSH pi-ai 适配器发出的流式请求。
+
+## 安装
+
+克隆或解压仓库后，在插件目录运行 `npm ci` 安装图片处理依赖 `sharp`。然后在 DSH 的 **Plugins > Add plugin** 中选择插件目录。也可以使用 CLI，例如在 `dsh-image-format-guard` 目录的上一级运行以下命令，将它装到 Web profile。
+
+```sh
+dsh plugin --profile web add ./dsh-image-format-guard
+```
+
+已在 DSH `0.2.2-rc.5` 的 Web profile 验证加载和图片转码。如果你的连接 ID 不是 `octops`，按下文修改 `provider`。
 
 ## 图片如何处理
 
