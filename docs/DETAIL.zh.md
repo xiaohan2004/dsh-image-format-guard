@@ -10,4 +10,15 @@
 
 ## 选择生效的连接和模型
 
-插件的 `cordis.patch.yml` 默认匹配 `octops` 连接，`model` 为 `'*'` 时匹配该连接下的所有模型。将 `provider` 改成你在 DSH 中使用的连接 ID，并按需保留 `model: '*'` 或填写具体模型 ID。保存后重新加载插件或重启 DSH。
+在安装插件的 profile 的 `cordis.patch.yml` 顶层列表中添加以下条目。已有同一 ID 的条目时，更新其 `config`。
+
+```yaml
+- id: image-format-guard
+  config:
+    provider: my-connection
+    model: my-model
+```
+
+`provider` 填连接 ID，`model` 填模型 ID 或 `'*'`。星号匹配该连接下的所有模型。两项均须填写。保存后重新加载插件或重启 DSH。
+
+打开 **设置 → 图片格式防护** 查看当前状态和生效范围。

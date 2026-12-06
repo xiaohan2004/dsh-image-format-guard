@@ -1,6 +1,6 @@
 # DSH 图片格式防护插件
 
-这个插件让模型在流式对话中收到它能处理的图片格式。默认配置匹配 `octops` 连接下的所有模型，处理经 DSH pi-ai 适配器发出的流式请求。
+这个插件为经 DSH pi-ai 适配器发出的流式请求准备图片。生效的连接和模型由安装插件的 profile 指定。
 
 ## 安装
 
@@ -22,7 +22,7 @@ dsh plugin --profile web add "git+https://github.com/xiaohan2004/dsh-image-forma
 
 如果改用本地源码，在解压或克隆后的插件目录运行 `npm ci`，再通过 **Plugins > Add plugin** 选择该目录。
 
-已在 DSH `0.2.2-rc.5` 的 Web profile 验证安装、加载和图片转码。如果你的连接 ID 不是 `octops`，按下文修改 `provider`。
+已在 DSH `0.2.2-rc.5` 的 Web profile 验证安装、加载和图片转码。安装后按下文配置生效范围。
 
 ## 图片如何处理
 
@@ -37,14 +37,17 @@ dsh plugin --profile web add "git+https://github.com/xiaohan2004/dsh-image-forma
 
 这些处理只作用于本次请求。原附件和会话历史保留，后续可以继续在同一会话里发消息。
 
-## 更换生效模型
+## 配置生效的连接和模型
 
-在安装目录的 `cordis.patch.yml` 中修改 `config` 下的两项。当前值如下。
+将以下条目加入安装插件的 profile 的 `cordis.patch.yml` 顶层列表。以 Web profile 为例，文件位于 `$DSH_HOME/profiles/web/cordis.patch.yml`。如果文件中已有 `id: image-format-guard` 条目，直接更新其 `config`。
 
 ```yaml
-config:
-  provider: octops
-  model: '*'
+- id: image-format-guard
+  config:
+    provider: my-connection
+    model: my-model
 ```
 
-`provider` 填 DSH 中的连接 ID，`model` 填该连接下的模型 ID。两项都要精确匹配。`model` 也可以填 `'*'`，表示对 `provider` 连接下的所有模型生效，之后在该连接新增的模型无需改动即自动覆盖。填写具体模型 ID 则只对该模型生效。保存配置后，重新加载插件或重启 DSH，使新设置生效。
+`provider` 填 DSH 中的连接 ID，`model` 填该连接下的模型 ID。两项均须填写，ID 按原值精确匹配。`model: '*'` 会匹配该连接下的所有模型，包括今后新增的模型。任一项缺失或留空时，插件不处理图片。保存后重新加载插件或重启 DSH。
+
+打开 DSH 的 **设置 → 图片格式防护**，可查看当前状态、连接 ID 和模型 ID，页面也提供配置示例。

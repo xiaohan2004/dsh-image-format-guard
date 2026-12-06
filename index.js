@@ -21,6 +21,23 @@ async function hostAdapter() {
 }
 
 export async function apply(ctx, config) {
+  const provider = typeof config?.provider === 'string' ? config.provider : ''
+  const model = typeof config?.model === 'string' ? config.model : ''
+  const active = Boolean(provider && model)
+  if (active) await installGuard(ctx, provider, model)
+
+  ctx.inject(['webServer'], inner => {
+    inner.effect(() => inner.get('webServer').register({
+      kind: 'exact',
+      path: '/dsh-image-format-guard-api/status',
+      resource: async () => Response.json({ active, provider, model }, {
+        headers: { 'cache-control': 'no-store' },
+      }),
+    }))
+  })
+}
+
+async function installGuard(ctx, targetProvider, targetModel) {
   const adapterType = await hostAdapter()
   const proto = adapterType?.prototype
   const store = ctx.attachments
@@ -34,10 +51,9 @@ export async function apply(ctx, config) {
     signal?.throwIfAborted()
     return prepared.has(ref) ? Promise.resolve(prepared.get(ref)) : read.call(this, ref, target, signal)
   }
-  const matchModel = config.model === '*' ? () => true : model => model === config.model
   async function guardedPrepare(provider, model, signal) {
     const call = await prepare.call(this, provider, model, signal)
-    if (provider !== config.provider || !matchModel(model)) return call
+    if (provider !== targetProvider || (targetModel !== '*' && model !== targetModel)) return call
     const target = ref => this.imageRequestTarget(provider, model, ref)
     return { ...call, async *stream(options) {
       const request = await projectImages(options, target, read.bind(store), prepared, ctx.logger)
